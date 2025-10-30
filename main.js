@@ -1,45 +1,70 @@
-const num1 = document.getElementById('one');
-const num2 = document.getElementById('two');
-const num3 = document.getElementById('three');
-const num4 = document.getElementById('four');
-const num5 = document.getElementById('five');
-const num6 = document.getElementById('six');
-const num7 = document.getElementById('seven');
-const num8 = document.getElementById('eigth');
-const num9 = document.getElementById('nine');
-const num0 = document.getElementById('zero');
-const equal = document.getElementById('equal');
-const plus = document.getElementById('plus');
-const subtract = document.getElementById('subtract');
-const multiply = document.getElementById('multiply');
-const divide = document.getElementById('divide');
-let current = "";
+//changing display box
+const display = document.getElementById("display");
+let firstNum = 0;
+let secondNum = 0;
 let operator = "";
-let firstNumber = "";
 
-//add onclick
-document.querySelectorAll(".number").forEach(div => {
-    div.addEventListener("click", () => {
-    current += div.textContent;
-    display.textContent = current;
-});
-})
-//collect value
-
-let add = document.getElementById("+")
-
-//use operand on value
-function addition (num1, num2) {
-    return num1 + num2;
+function updateDisplay(num) {
+    if(display.value === "0") {
+        display.value = num;
     }
-function subtraction (num1, num2) {
-    return num1 - num2;
+    else {
+        display.value += num
+    }
 }
-function multiply (num1, num2) {
-    return num1 * num2;
+
+function clearDisplay() {
+    display.value = "0";
+    firstNum = 0;
+    secondNum = 0;
+    operator = "";
 }
-function divide (num1, num2) {
-    return num1 / num2;
+
+function setOperator(op) {
+    //setting the first number after selecting and operator and setting screen back blank
+    firstNum = parseFloat(display.value);
+    operator = op;
+    display.value = "";
 }
-//display total
-//make the equation continous
+
+function calculate() {
+    secondNum = parseFloat(display.value);
+    operate(firstNum,secondNum, operator);
+}
+
+//general math functions
+function add (a, b) {
+    return a + b;
+}
+
+function subtract (a, b) {
+    return a - b;
+}
+
+function multiply (a, b) {
+    return a * b;
+}
+
+function divide (a, b) {
+    return a / b;
+}
+
+//applying correct operand to equation
+function operate (num1, num2, operator) {
+    let result
+    switch (operator) {
+        case "+":
+            result = add(num1, num2);
+            break;
+        case "-":
+            result = subtract(num1, num2);
+            break;
+        case "*":
+            result = multiply(num1, num2);
+            break;
+        case "/":
+            result = divide(num1, num2);
+            break;
+    }
+    display.value = result
+}

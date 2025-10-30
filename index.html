@@ -10,25 +10,25 @@
  
 
     <div class="calc">
-       <div id="display">0</div>
+       <input id="display">
        <div id="buttons">
             <button onclick="updateDisplay('7')" class="number" >7</button>
             <button onclick="updateDisplay('8')" class="number" >8</button>
             <button onclick="updateDisplay('9')" class="number" >9</button>
-            <button onclick="updateDisplay('+')" class="operator" id="plus">+</button>
+            <button onclick="setOperator('+')" class="operator">+</button>
             <button onclick="updateDisplay('4')" class="number" >4</button>
             <button onclick="updateDisplay('5')" class="number" >5</button>
             <button onclick="updateDisplay('6')" class="number" >6</button>
-            <button onclick="updateDisplay('-')" class="operator" id="subtract">-</button>
+            <button onclick="setOperator('-')" class="operator" id="subtract">-</button>
             <button onclick="updateDisplay('1')" class="number" >1</button>
             <button onclick="updateDisplay('2')" class="number" >2</button>
             <button onclick="updateDisplay('3')" class="number" >3</button>
-            <button onclick="updateDisplay('*')" class="operator" id="multiply">x</button>            
+            <button onclick="setOperator('*')" class="operator" id="multiply">x</button>            
             <button onclick="updateDisplay('0')" class="number" >0</button>
             <button onclick="updateDisplay('.')" class="number" >.</button>
             <button onclick="calculate()" id="equals">=</button>
-            <button onclick="updateDisplay('/')"id="divide">/</button>
-            <button onclick="clear()" id="clear">C</button>
+            <button onclick="setOperator('/')"id="divide">/</button>
+            <button onclick="clearDisplay()" id="clear">C</button>
         </div>
     </div>
     <script src="main.js"></script>
